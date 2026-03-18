@@ -1,0 +1,33 @@
+<h2>Record Match</h2>
+
+<%= form_with model: @match do |f| %>
+  <% if @match.errors.any? %>
+    <div style="color: red;">
+      <ul>
+        <% @match.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :winner_id, "Winner" %><br>
+    <%= f.collection_select :winner_id, @players, :id, :name %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= f.label :loser_id, "Loser" %><br>
+    <%= f.collection_select :loser_id, @players, :id, :name %>
+  </div>
+
+  <br>
+
+  <%= f.submit "Save Match" %>
+<% end %>
+
+<br>
+
+<%= link_to "Back", matches_path %>

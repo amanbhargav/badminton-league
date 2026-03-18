@@ -1,0 +1,26 @@
+<h2>New Player</h2>
+
+<%= form_with model: @player do |f| %>
+  <% if @player.errors.any? %>
+    <div style="color: red;">
+      <ul>
+        <% @player.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name %><br>
+    <%= f.text_field :name %>
+  </div>
+
+  <br>
+
+  <%= f.submit "Create Player" %>
+<% end %>
+
+<br>
+
+<%= link_to "Back", players_path %>

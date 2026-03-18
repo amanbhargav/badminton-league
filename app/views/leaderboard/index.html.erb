@@ -1,0 +1,27 @@
+<h2>Leaderboard</h2>
+<% if @players.any? %>
+  <table class="leaderboard" border="1" cellpadding="5">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Player</th>
+        <th>Wins</th>
+        <th>Losses</th>
+        <th>Total Matches</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @players.each_with_index do |player, index| %>
+        <tr>
+          <td class="rank"><%= index + 1 %></td>
+          <td><%= player.name %></td>
+          <td><%= player.wins_count %></td>
+          <td><%= player.losses_count %></td>
+          <td><%= player.total_match_count %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No players yet. <%= link_to "Add a player", new_player_path %> to get started.</p>
+<% end %>
